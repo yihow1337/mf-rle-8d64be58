@@ -1,0 +1,13 @@
+# generated benchmark data (large; rebuild with: python3.13 -I bench/gen.py)
+bench/in/
+bench/out/
+bench/single/
+
+# python bytecode
+__pycache__/
+*.py[cod]
+
+# local scratch
+*.log
+*.tmp
+.DS_Store

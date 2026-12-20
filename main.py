@@ -66,7 +66,13 @@ def encode(data):
 def main():
     idir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     odir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    name = os.listdir(idir)[0]
+    names = os.listdir(idir)
+    name = names[0]
+    if len(names) > 1:            # the case's file is the only one, but do not
+        for other in names:       # be thrown by a stray file beside it
+            if other.endswith(".in"):
+                name = other
+                break
     with open(os.path.join(idir, name), "rb") as f:
         data = f.read()
 
